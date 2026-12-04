@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Polishr — 3D Device Mockups, Product Demos & App Store Studio</title>
+  <meta name="description" content="Native macOS, iPhone, and iPad studio for 3D device mockups, 4K product demos, App Store screenshots, and ASO launch packages.">
+  <style>
+    :root {
+      --bg: #0B0D12;
+      --surface: #121620;
+      --surface-elevated: #191F2E;
+      --primary: #6C5CE7;
+      --secondary: #2563EB;
+      --emerald: #10B981;
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+      --border: rgba(255, 255, 255, 0.08);
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #F8FAFC;
+        --surface: #FFFFFF;
+        --surface-elevated: #F1F5F9;
+        --primary: #5B4CE0;
+        --secondary: #1D4ED8;
+        --text: #0F172A;
+        --muted: #475569;
+        --border: rgba(15, 23, 42, 0.08);
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    main { max-width: 56rem; margin: 0 auto; padding: 3.5rem 1.5rem 4rem; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 0.35rem 0.85rem; border-radius: 9999px;
+      background: rgba(108, 92, 231, 0.14); color: var(--primary);
+      border: 1px solid rgba(108, 92, 231, 0.28);
+    }
+    h1 {
+      font-size: clamp(2.1rem, 5vw, 3.2rem); line-height: 1.08;
+      letter-spacing: -0.03em; margin: 1.25rem 0 1rem;
+    }
+    .lead { font-size: 1.125rem; color: var(--muted); max-width: 62ch; margin: 0 0 2rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; margin: 2.25rem 0; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 1.25rem;
+    }
+    .card h2 { font-size: 1rem; margin: 0 0 0.45rem; letter-spacing: -0.01em; }
+    .card p { font-size: 0.92rem; color: var(--muted); margin: 0; }
+    nav {
+      display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2.5rem; padding-top: 1.5rem;
+      border-top: 1px solid var(--border); font-size: 0.92rem;
+    }
+    a { color: var(--primary); text-decoration: none; font-weight: 500; }
+    a:hover { text-decoration: underline; }
+    footer { margin-top: 1.5rem; font-size: 0.82rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+<main>
+  <span class="badge">macOS 15+ · iPhone · iPad</span>
+  <h1>Ship Studio-Grade 3D Demos &amp; App Store Assets</h1>
+  <p class="lead">Polishr unifies 3D hardware mockups, PBR studio lighting, multi-track demo editing, exact-pixel App Store screenshots, and ASO release checklists in one native Apple studio.</p>
+
+  <section class="grid" aria-label="Core capabilities">
+    <div class="card">
+      <h2>3D Device &amp; Lighting Studio</h2>
+      <p>83 parametric device bezels, 5 calibrated PBR/IBL lighting rigs, 20 studio backgrounds, and 53 motion &amp; layout presets.</p>
+    </div>
+    <div class="card">
+      <h2>Capture &amp; 4K60 Timeline</h2>
+      <p>Native ScreenCaptureKit recording on macOS, physics-driven spring animations, timed captions, and resumable export queues.</p>
+    </div>
+    <div class="card">
+      <h2>App Store &amp; ASO Suite</h2>
+      <p>Exact 24-bit sRGB screenshot sets for iPhone, iPad, Mac, and Watch, keyword scoring, pricing calculator, and ZIP release packages.</p>
+    </div>
+    <div class="card">
+      <h2>On-Device AI Copilot</h2>
+      <p>Private on-device assistance powered by Apple Foundation Models or optional local MLX models—plus optional external providers with explicit consent.</p>
+    </div>
+  </section>
+
+  <nav aria-label="Legal and support">
+    <a href="./support.html">Support</a>
+    <a href="./privacy.html">Privacy Policy</a>
+    <a href="./privacy-choices.html">Privacy Choices</a>
+    <a href="./compliance.html">Compliance &amp; Accessibility</a>
+    <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of Use (Apple EULA)</a>
+  </nav>
+  <footer>&copy; 2026 Polishr. Available for macOS, iPhone, and iPad via the App Store.</footer>
+</main>
+</body>
+</html>
