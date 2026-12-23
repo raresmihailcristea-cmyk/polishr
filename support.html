@@ -4,31 +4,100 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Polishr Support</title>
+  <meta name="description" content="Official support, troubleshooting, and step-by-step usage guides for Polishr.">
   <style>
-    body { color-scheme: light dark; font: 1rem/1.6 system-ui, sans-serif; margin: 2rem auto; max-width: 42rem; padding: 0 1rem; }
-    h1, h2 { line-height: 1.2; }
+    :root {
+      --bg: #0B0D12;
+      --surface: #121620;
+      --primary: #6C5CE7;
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+      --border: rgba(255, 255, 255, 0.08);
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #F8FAFC;
+        --surface: #FFFFFF;
+        --primary: #5B4CE0;
+        --text: #0F172A;
+        --muted: #475569;
+        --border: rgba(15, 23, 42, 0.08);
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    main { max-width: 48rem; margin: 0 auto; padding: 2.75rem 1.25rem 4rem; }
+    h1 { font-size: clamp(1.85rem, 4vw, 2.5rem); letter-spacing: -0.03em; margin: 0 0 0.6rem; line-height: 1.15; }
+    h2 { font-size: 1.05rem; margin: 0 0 0.4rem; letter-spacing: -0.01em; }
+    .lead { color: var(--muted); max-width: 62ch; margin: 0 0 1.75rem; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 1.15rem 1.25rem; margin-bottom: 0.9rem;
+    }
+    .card p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+    .card strong { color: var(--text); }
+    .cta-card { border-color: rgba(108, 92, 231, 0.35); }
+    code {
+      font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 0.86em;
+      background: rgba(108, 92, 231, 0.14); padding: 0.08rem 0.36rem; border-radius: 6px;
+      color: var(--text);
+    }
+    a { color: var(--primary); text-decoration: none; font-weight: 550; }
+    a:hover { text-decoration: underline; }
+    nav {
+      display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2rem; padding-top: 1.25rem;
+      border-top: 1px solid var(--border); font-size: 0.92rem;
+    }
   </style>
 </head>
 <body>
 <main>
   <h1>Polishr Support</h1>
+  <p class="lead">Step-by-step usage guides, troubleshooting, and direct support for Polishr.</p>
 
-  <h2>Open a project on another device</h2>
-  <p>Use Save Portable Project and copy the entire <code>.polishrpackage</code>. It can include your media, logo and release draft.</p>
+  <div class="card cta-card">
+    <h2>Step-by-step user guide</h2>
+    <p>Looking for detailed workflows, checklists, shortcuts, and full troubleshooting? Open <a href="./how-to.html">How to Use Polishr</a> (also available offline inside the app under <strong>Help → How to Use Polishr</strong>).</p>
+  </div>
 
-  <h2>Recover an interrupted export</h2>
-  <p>Open Export Studio and resume the queued job. If Polishr reports a GPU error, retry when the GPU is available. For a 2D export, turn off the 3D Engine in the project before exporting.</p>
+  <div class="card">
+    <h2>Open a project on another device</h2>
+    <p>Use <strong>Project Tools → Save Portable Project…</strong> and copy the entire <code>.polishrpackage</code>. It can include your media, logo, and release draft.</p>
+  </div>
 
-  <h2>Restore a purchase</h2>
-  <p>Open the Polishr Pro screen and choose Restore Purchases. Use the Apple Account that originally made the purchase.</p>
+  <div class="card">
+    <h2>Recover an interrupted export</h2>
+    <p>Open <strong>Export Studio (<code>⌘E</code>)</strong> and resume the queued job. If Polishr reports a GPU error, retry when the GPU is available. For a 2D export, turn off <strong>3D Engine</strong> in the project before exporting.</p>
+  </div>
 
-  <h2>Capture a window</h2>
-  <p>On macOS, enable Polishr in System Settings → Privacy &amp; Security → Screen &amp; System Audio Recording. On iPhone or iPad, import a recording made with Control Center.</p>
+  <div class="card">
+    <h2>Restore a purchase</h2>
+    <p>Open the <strong>Polishr Pro</strong> screen (or <strong>Settings</strong>) and choose <strong>Restore Purchases</strong>. Use the Apple Account that originally made the purchase.</p>
+  </div>
 
-  <h2>Contact support</h2>
-  <p>Need help or want to report an issue? Reach us via <a id="polishr-support-contact" href="https://github.com/raresmihailcristea-cmyk/polishr/issues">Polishr Support Tracker</a>.</p>
+  <div class="card">
+    <h2>Capture a window</h2>
+    <p>On macOS, enable Polishr in <strong>System Settings → Privacy &amp; Security → Screen &amp; System Audio Recording</strong>. To include iPhone footage, record on iPhone with <strong>Control Center</strong> and import the video into Polishr on Mac.</p>
+  </div>
 
-  <p>See the <a href="./privacy.html">Polishr Privacy Policy</a>, <a href="./privacy-choices.html">Privacy Choices</a>, and <a href="./compliance.html">Compliance &amp; Accessibility</a>.</p>
+  <div class="card">
+    <h2>Contact support</h2>
+    <p>Need help or want to report an issue? Reach us via <a id="polishr-support-contact" href="https://github.com/raresmihailcristea-cmyk/polishr/issues">Polishr Support Tracker</a>.</p>
+  </div>
+
+  <nav aria-label="Legal and documentation">
+    <a href="./index.html">Overview</a>
+    <a href="./how-to.html">How to Use</a>
+    <a href="./privacy.html">Polishr Privacy Policy</a>
+    <a href="./privacy-choices.html">Privacy Choices</a>
+    <a href="./compliance.html">Compliance &amp; Accessibility</a>
+  </nav>
 </main>
 </body>
 </html>

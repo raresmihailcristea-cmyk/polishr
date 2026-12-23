@@ -1,0 +1,876 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to Use Polishr on macOS — Step-by-Step User Guide</title>
+  <meta name="description" content="Complete step-by-step user guides for Polishr on macOS: recording 3D demos, framing hardware mockups, timeline animations, Highlights, Storyboards, App Store Connect uploads, exports, and troubleshooting.">
+  <style>
+    :root {
+      --bg: #0B0D12;
+      --surface: #121620;
+      --surface-elevated: #191F2E;
+      --primary: #6C5CE7;
+      --primary-soft: rgba(108, 92, 231, 0.16);
+      --secondary: #3B82F6;
+      --secondary-soft: rgba(59, 130, 246, 0.16);
+      --emerald: #10B981;
+      --emerald-soft: rgba(16, 185, 129, 0.15);
+      --amber: #F59E0B;
+      --amber-soft: rgba(245, 158, 11, 0.15);
+      --coral: #FF6B6B;
+      --coral-soft: rgba(255, 107, 107, 0.14);
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.14);
+      --radius: 14px;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #F8FAFC;
+        --surface: #FFFFFF;
+        --surface-elevated: #F1F5F9;
+        --primary: #5B4CE0;
+        --primary-soft: rgba(91, 76, 224, 0.11);
+        --secondary: #1D4ED8;
+        --secondary-soft: rgba(29, 78, 216, 0.11);
+        --emerald: #047857;
+        --emerald-soft: rgba(4, 120, 87, 0.10);
+        --amber: #B45309;
+        --amber-soft: rgba(180, 83, 9, 0.10);
+        --coral: #DC2626;
+        --coral-soft: rgba(220, 38, 38, 0.10);
+        --text: #0F172A;
+        --muted: #475569;
+        --border: rgba(15, 23, 42, 0.08);
+        --border-strong: rgba(15, 23, 42, 0.15);
+      }
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    main { max-width: 60rem; margin: 0 auto; padding: 2.5rem 1.25rem 4.5rem; }
+    .topbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 0.75rem; margin-bottom: 2rem; padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border); font-size: 0.9rem;
+    }
+    .brand { font-weight: 700; letter-spacing: -0.02em; color: var(--text); text-decoration: none; }
+    .topbar nav { display: flex; flex-wrap: wrap; gap: 1rem; }
+    a { color: var(--primary); text-decoration: none; font-weight: 500; }
+    a:hover { text-decoration: underline; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      font-size: 0.74rem; font-weight: 650; letter-spacing: 0.07em; text-transform: uppercase;
+      padding: 0.34rem 0.85rem; border-radius: 9999px;
+      background: var(--primary-soft); color: var(--primary);
+      border: 1px solid rgba(108, 92, 231, 0.28);
+    }
+    h1 {
+      font-size: clamp(1.95rem, 4.6vw, 2.9rem); line-height: 1.1;
+      letter-spacing: -0.03em; margin: 1rem 0 0.85rem;
+    }
+    .lead { font-size: 1.06rem; color: var(--muted); max-width: 65ch; margin: 0 0 1.25rem; }
+    .context-note {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 1rem 1.15rem; margin: 1.25rem 0 1.75rem;
+      font-size: 0.93rem; color: var(--muted);
+    }
+    .context-note strong { color: var(--text); }
+    .pill {
+      display: inline-flex; align-items: center; gap: 0.3rem;
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.03em;
+      padding: 0.16rem 0.55rem; border-radius: 9999px;
+      vertical-align: 1px; white-space: nowrap;
+    }
+    .pill-mac { background: var(--primary-soft); color: var(--primary); }
+    .pill-browser { background: var(--secondary-soft); color: var(--secondary); }
+    .pill-iphone { background: var(--emerald-soft); color: var(--emerald); }
+
+    /* Controls bar */
+    .controls {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 0.65rem;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 0.85rem 1rem; margin: 1.5rem 0;
+    }
+    .search-input {
+      flex: 1 1 220px; min-width: 180px;
+      background: var(--surface-elevated); color: var(--text);
+      border: 1px solid var(--border-strong); border-radius: 9px;
+      padding: 0.55rem 0.8rem; font: inherit; font-size: 0.94rem;
+    }
+    .search-input:focus { outline: 2px solid var(--primary); outline-offset: 1px; }
+    .filter-group { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .btn {
+      appearance: none; border: 1px solid var(--border-strong);
+      background: var(--surface-elevated); color: var(--text);
+      border-radius: 9px; padding: 0.48rem 0.8rem;
+      font: inherit; font-size: 0.84rem; font-weight: 600; cursor: pointer;
+      transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1), background-color 150ms ease, border-color 150ms ease;
+    }
+    .btn:active { transform: scale(0.97); }
+    @media (hover: hover) and (pointer: fine) {
+      .btn:hover { border-color: var(--primary); }
+    }
+    .btn[aria-pressed="true"] {
+      background: var(--primary); color: #FFFFFF; border-color: var(--primary);
+    }
+
+    /* Quick start checklist & TOC */
+    .overview-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem; margin: 1.5rem 0 2rem;
+    }
+    .panel {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 1.25rem;
+    }
+    .panel h2 { font-size: 1.02rem; margin: 0 0 0.75rem; letter-spacing: -0.015em; }
+    .checklist { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+    .checklist li {
+      position: relative; padding-left: 1.45rem; font-size: 0.92rem; color: var(--muted);
+    }
+    .checklist li::before {
+      content: "✓"; position: absolute; left: 0; top: 0;
+      color: var(--emerald); font-weight: 800;
+    }
+    .checklist strong { color: var(--text); }
+    .toc-list {
+      list-style: none; margin: 0; padding: 0; display: grid; gap: 0.42rem;
+      font-size: 0.9rem; font-variant-numeric: tabular-nums;
+    }
+    .toc-list a { color: var(--text); display: inline-flex; gap: 0.45rem; }
+    .toc-list a:hover { color: var(--primary); text-decoration: none; }
+    .toc-num { color: var(--primary); font-weight: 700; min-width: 1.4rem; }
+
+    /* Guide cards */
+    .guides { display: grid; gap: 1.15rem; }
+    details.guide {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; overflow: hidden;
+    }
+    details.guide[hidden] { display: none; }
+    details.guide > summary {
+      list-style: none; cursor: pointer;
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem;
+      padding: 1.2rem 1.35rem; user-select: none;
+      transition: background-color 150ms ease;
+    }
+    details.guide > summary::-webkit-details-marker { display: none; }
+    @media (hover: hover) and (pointer: fine) {
+      details.guide > summary:hover { background: var(--surface-elevated); }
+    }
+    .summary-left { display: flex; flex-direction: column; gap: 0.35rem; }
+    .guide-kicker {
+      display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.45rem;
+      font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--primary); font-variant-numeric: tabular-nums;
+    }
+    .guide-title {
+      font-size: 1.16rem; font-weight: 700; letter-spacing: -0.02em; color: var(--text);
+      line-height: 1.28;
+    }
+    .guide-sub { font-size: 0.92rem; color: var(--muted); max-width: 65ch; }
+    .chevron {
+      flex-shrink: 0; width: 26px; height: 26px; border-radius: 8px;
+      display: inline-flex; align-items: center; justify-content: center;
+      background: var(--surface-elevated); color: var(--muted); font-size: 0.85rem;
+      transition: transform 180ms cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    details.guide[open] > summary .chevron { transform: rotate(180deg); }
+    .guide-body {
+      padding: 0 1.35rem 1.4rem;
+      border-top: 1px solid var(--border);
+    }
+    .meta-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 0.85rem; margin: 1.1rem 0 1.25rem;
+    }
+    .meta-box {
+      background: var(--surface-elevated); border: 1px solid var(--border);
+      border-radius: 12px; padding: 0.9rem 1rem;
+    }
+    .meta-box h3 {
+      font-size: 0.76rem; font-weight: 750; letter-spacing: 0.06em; text-transform: uppercase;
+      color: var(--muted); margin: 0 0 0.55rem;
+    }
+    .meta-box ul { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.35rem; font-size: 0.9rem; color: var(--text); }
+    .steps-heading {
+      font-size: 0.8rem; font-weight: 750; letter-spacing: 0.06em; text-transform: uppercase;
+      color: var(--muted); margin: 0 0 0.65rem;
+    }
+    ol.steps {
+      list-style: none; counter-reset: step; margin: 0 0 1.2rem; padding: 0;
+      display: grid; gap: 0.72rem; max-width: 68ch;
+    }
+    ol.steps li {
+      counter-increment: step; position: relative; padding-left: 2.35rem;
+      font-size: 0.95rem; color: var(--text);
+    }
+    ol.steps li::before {
+      content: counter(step); position: absolute; left: 0; top: 0.06rem;
+      width: 1.65rem; height: 1.65rem; border-radius: 9999px;
+      background: var(--primary-soft); color: var(--primary);
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 0.78rem; font-weight: 750; font-variant-numeric: tabular-nums;
+    }
+    code, kbd {
+      font-family: ui-monospace, "SF Mono", Menlo, monospace;
+      font-size: 0.84em; background: var(--surface-elevated);
+      border: 1px solid var(--border-strong); border-radius: 6px;
+      padding: 0.08rem 0.38rem;
+    }
+    .callouts {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 0.8rem;
+    }
+    .callout {
+      border-radius: 12px; padding: 0.9rem 1rem; font-size: 0.9rem;
+      border: 1px solid var(--border);
+    }
+    .callout-result { background: var(--emerald-soft); border-color: rgba(16, 185, 129, 0.28); }
+    .callout-tip { background: var(--amber-soft); border-color: rgba(245, 158, 11, 0.28); }
+    .callout-label {
+      display: block; font-size: 0.73rem; font-weight: 800; letter-spacing: 0.06em;
+      text-transform: uppercase; margin-bottom: 0.3rem;
+    }
+    .callout-result .callout-label { color: var(--emerald); }
+    .callout-tip .callout-label { color: var(--amber); }
+
+    /* Troubleshooting */
+    .trouble-section { margin-top: 2.25rem; }
+    .trouble-grid { display: grid; gap: 0.85rem; margin-top: 1rem; }
+    .trouble-item {
+      background: var(--surface-elevated); border: 1px solid var(--border);
+      border-left: 3px solid var(--coral); border-radius: 12px;
+      padding: 0.95rem 1.1rem;
+    }
+    .trouble-item h3 { font-size: 0.98rem; margin: 0 0 0.35rem; color: var(--text); }
+    .trouble-item p { margin: 0; font-size: 0.91rem; color: var(--muted); max-width: 68ch; }
+    .trouble-item strong { color: var(--text); }
+    .empty-state {
+      display: none; text-align: center; padding: 2rem 1rem;
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      color: var(--muted);
+    }
+    footer {
+      margin-top: 2.75rem; padding-top: 1.4rem; border-top: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem;
+      font-size: 0.85rem; color: var(--muted);
+    }
+    footer nav { display: flex; flex-wrap: wrap; gap: 1rem; }
+  </style>
+</head>
+<body>
+<main>
+  <div class="topbar">
+    <a class="brand" href="./index.html">Polishr</a>
+    <nav aria-label="Site navigation">
+      <a href="./index.html">Overview</a>
+      <a href="./how-to.html" aria-current="page">How to Use</a>
+      <a href="./support.html">Support</a>
+      <a href="./privacy.html">Privacy</a>
+      <a href="./compliance.html">Compliance</a>
+    </nav>
+  </div>
+
+  <span class="badge">macOS 15+ · Step-by-Step User Guide</span>
+  <h1>How to Use Polishr</h1>
+  <p class="lead">Practical, step-by-step workflows for recording product demos, framing footage in 3D hardware mockups, producing App Store screenshots and previews, and exporting 4K60 video — all natively on Mac.</p>
+
+  <div class="context-note">
+    <strong>Platform convention:</strong> Every step below happens in <strong>Polishr on Mac</strong> by default. Context pills appear only when a step leaves the Mac app or switches back:
+    <span class="pill pill-browser">In Browser</span> for web portals (such as App Store Connect or previewing exported HTML),
+    <span class="pill pill-iphone">On iPhone</span> for capturing an iOS screen recording to import on Mac, and
+    <span class="pill pill-mac">On Mac</span> when returning to Polishr after an external step.
+  </div>
+
+  <div class="overview-grid">
+    <section class="panel" aria-label="Before you begin checklist">
+      <h2>Quick Start Checklist</h2>
+      <ul class="checklist">
+        <li><strong>macOS 15 or newer</strong> installed (Apple Silicon recommended for real-time 3D PBR rendering and local AI models).</li>
+        <li><strong>Screen Recording permission</strong> granted in System Settings → Privacy &amp; Security when capturing Mac windows or simulators.</li>
+        <li><strong>Source media ready:</strong> a screen recording (<code>.mov</code>/<code>.mp4</code>) or high-resolution screenshots of your app.</li>
+        <li><strong>Optional AI Copilot setup:</strong> choose Apple On-Device or download a local MLX model in <strong>Settings (<code>⌘,</code>) → AI &amp; Models</strong>.</li>
+        <li><strong>Dedicated project folder</strong> so portable <code>.polishrpackage</code> bundles and exported assets stay organized.</li>
+      </ul>
+    </section>
+
+    <section class="panel" aria-label="Guide directory">
+      <h2>Jump to a Guide</h2>
+      <ol class="toc-list">
+        <li><a href="#guide-1"><span class="toc-num">01</span> Record your first 3D product demo</a></li>
+        <li><a href="#guide-2"><span class="toc-num">02</span> Frame footage in 3D hardware &amp; lighting rigs</a></li>
+        <li><a href="#guide-3"><span class="toc-num">03</span> Edit timeline, text, voiceover &amp; captions</a></li>
+        <li><a href="#guide-4"><span class="toc-num">04</span> Create Highlights &amp; blur sensitive data</a></li>
+        <li><a href="#guide-5"><span class="toc-num">05</span> Use Studio Copilot, Storyboards &amp; local MCP</a></li>
+        <li><a href="#guide-6"><span class="toc-num">06</span> Generate App Store screenshots &amp; Brand Campaigns</a></li>
+        <li><a href="#guide-7"><span class="toc-num">07</span> Connect App Store Connect &amp; build Release Packages</a></li>
+        <li><a href="#guide-8"><span class="toc-num">08</span> Save portable projects &amp; export in 4K60</a></li>
+        <li><a href="#troubleshooting"><span class="toc-num">TS</span> Troubleshooting &amp; quick fixes</a></li>
+      </ol>
+    </section>
+  </div>
+
+  <div class="controls" role="region" aria-label="Filter and search guides">
+    <input id="guide-search" class="search-input" type="search" placeholder="Search guides, shortcuts, or troubleshooting…" aria-label="Search guides">
+    <div class="filter-group" role="group" aria-label="Filter by context">
+      <button type="button" class="btn" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" class="btn" data-filter="mac" aria-pressed="false">Mac Studio</button>
+      <button type="button" class="btn" data-filter="browser" aria-pressed="false">Includes Browser</button>
+      <button type="button" class="btn" data-filter="iphone" aria-pressed="false">Includes iPhone Capture</button>
+    </div>
+    <button type="button" id="toggle-all" class="btn">Collapse All</button>
+  </div>
+
+  <div class="guides" id="guide-list">
+
+    <!-- GUIDE 1 -->
+    <details class="guide" id="guide-1" data-contexts="mac iphone" open>
+      <summary>
+        <div class="summary-left">
+          <span class="guide-kicker">Guide 01 · Capture &amp; First Demo <span class="pill pill-iphone">On iPhone</span> <span class="pill pill-mac">On Mac</span></span>
+          <span class="guide-title">How to record your first 3D product demo</span>
+          <span class="guide-sub">Capture any Mac window, Xcode Simulator, or iPhone recording and place it straight onto the 3D stage.</span>
+        </div>
+        <span class="chevron" aria-hidden="true">▾</span>
+      </summary>
+      <div class="guide-body">
+        <div class="meta-grid">
+          <div class="meta-box">
+            <h3>Initial checklist</h3>
+            <ul class="checklist">
+              <li>Close unrelated notifications or enable Focus mode.</li>
+              <li>Open the app window or Simulator you plan to record.</li>
+              <li>Decide whether to record microphone voiceover now or later.</li>
+            </ul>
+          </div>
+          <div class="meta-box">
+            <h3>What you need</h3>
+            <ul>
+              <li>Polishr open on macOS 15+.</li>
+              <li>macOS Screen &amp; System Audio Recording permission enabled for Polishr.</li>
+              <li>Optional: an iPhone if capturing a live iOS app screen via Control Center.</li>
+            </ul>
+          </div>
+        </div>
+
+        <p class="steps-heading">Steps</p>
+        <ol class="steps">
+          <li>Click <strong>Record</strong> in the top toolbar (or press <code>⇧⌘R</code>, or choose <strong>Record Studio</strong> in the left rail).</li>
+          <li>When macOS prompts for permission, open <strong>System Settings → Privacy &amp; Security → Screen &amp; System Audio Recording</strong>, enable <strong>Polishr</strong>, and relaunch if requested.</li>
+          <li>Choose your capture source — a specific application window, Xcode Simulator, or full display — and toggle microphone audio or frame rate as needed.</li>
+          <li>Optional (capturing an iOS app directly): <span class="pill pill-iphone">On iPhone</span> swipe down to open <strong>Control Center</strong>, tap <strong>Screen Recording</strong>, record your app flow, then send the video via AirDrop to your Mac. <span class="pill pill-mac">On Mac</span> drag the clip onto the Polishr canvas or click <strong>Import</strong>.</li>
+          <li>During a Mac capture, use <strong>Guided capture</strong> markers to flag key moments (for example feature reveals or transitions) so Highlights can find them automatically afterward.</li>
+          <li>Stop recording. Polishr automatically adds the clip to the timeline inside a default 3D device frame and opens it on the live canvas.</li>
+        </ol>
+
+        <div class="callouts">
+          <div class="callout callout-result">
+            <span class="callout-label">Expected result</span>
+            Your recording plays immediately inside a 3D hardware mockup on the center stage, with a synchronized clip block on the timeline below.
+          </div>
+          <div class="callout callout-tip">
+            <span class="callout-label">Practical tip</span>
+            Use the floating viewport bar above the canvas to switch instantly between <strong>Perspective</strong>, <strong>Front</strong>, and <strong>Isometric</strong> camera angles without manually editing rotation values.
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <!-- GUIDE 2 -->
+    <details class="guide" id="guide-2" data-contexts="mac" open>
+      <summary>
+        <div class="summary-left">
+          <span class="guide-kicker">Guide 02 · 3D Hardware &amp; Lighting</span>
+          <span class="guide-title">How to frame footage in 3D hardware mockups, lighting rigs &amp; backgrounds</span>
+          <span class="guide-sub">Customize device models, finishes, calibrated PBR lighting rigs, backgrounds, and 2D/3D rendering modes.</span>
+        </div>
+        <span class="chevron" aria-hidden="true">▾</span>
+      </summary>
+      <div class="guide-body">
+        <div class="meta-grid">
+          <div class="meta-box">
+            <h3>Initial checklist</h3>
+            <ul class="checklist">
+              <li>At least one video or screenshot clip is selected on the timeline.</li>
+              <li>Right-hand <strong>Inspector</strong> sidebar is visible (toggle with top-right sidebar button).</li>
+            </ul>
+          </div>
+          <div class="meta-box">
+            <h3>What you need</h3>
+            <ul>
+              <li>A Polishr project with an imported screenshot or screen recording.</li>
+              <li>Optional: brand hex color codes or a custom bezel image.</li>
+            </ul>
+          </div>
+        </div>
+
+        <p class="steps-heading">Steps</p>
+        <ol class="steps">
+          <li>Select your clip on the timeline and open the <strong>Studio</strong> tab in the right-hand <strong>Inspector</strong>.</li>
+          <li>Open the <strong>Device</strong> menu to choose from the 83-device catalog (including iPhone 18 Pro / Pro Max, iPhone Duo, iPad Pro M5, MacBook Pro / Air / Neo, iMac, Studio Display, and Apple Watch), then pick an authentic finish swatch.</li>
+          <li>Click <strong>Lighting Rig</strong> in the left rail (or scroll in the Inspector) to apply one of the 5 calibrated PBR/IBL studio rigs and adjust camera distance, pitch, yaw, or depth of field.</li>
+          <li>Click <strong>Materials</strong> in the left rail (or switch the Inspector to the <strong>Scene</strong> tab) to choose from 20 studio backgrounds, custom solid/gradient colors, shadow style, or toggle <strong>Landscape</strong> where supported.</li>
+          <li>Open <strong>Asset Library</strong> in the left rail to browse 53 motion and layout presets, save personal reusable assets, or strip EXIF metadata while batch-resizing images.</li>
+        </ol>
+
+        <div class="callouts">
+          <div class="callout callout-result">
+            <span class="callout-label">Expected result</span>
+            Your footage renders live inside the chosen hardware bezel with physically calibrated reflections, shadows, and studio lighting.
+          </div>
+          <div class="callout callout-tip">
+            <span class="callout-label">Practical tip</span>
+            Need ultra-fast flat exports or an exact pixel mockup without 3D tilt? Turn off <strong>3D Engine</strong> in the Inspector's Scene settings to switch cleanly to the 2D Core Graphics renderer.
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <!-- GUIDE 3 -->
+    <details class="guide" id="guide-3" data-contexts="mac" open>
+      <summary>
+        <div class="summary-left">
+          <span class="guide-kicker">Guide 03 · Timeline, Motion &amp; Audio</span>
+          <span class="guide-title">How to edit on the timeline, add text, voiceover captions &amp; zoom</span>
+          <span class="guide-sub">Trim and split clips, layer headlines, record narrated captions on-device, and pace camera motion smoothly.</span>
+        </div>
+        <span class="chevron" aria-hidden="true">▾</span>
+      </summary>
+      <div class="guide-body">
+        <div class="meta-grid">
+          <div class="meta-box">
+            <h3>Initial checklist</h3>
+            <ul class="checklist">
+              <li>Microphone &amp; Speech Recognition permissions enabled if recording voiceover.</li>
+              <li>Project aspect ratio selected (16:9 Wide, 9:16 Reel, Portrait, or Square).</li>
+            </ul>
+          </div>
+          <div class="meta-box">
+            <h3>What you need</h3>
+            <ul>
+              <li>A project with at least one clip on the timeline.</li>
+              <li>Optional: a microphone for voiceover narration or webcam for PiP overlay.</li>
+            </ul>
+          </div>
+        </div>
+
+        <p class="steps-heading">Steps</p>
+        <ol class="steps">
+          <li>Press <code>Space</code> to play or pause the timeline and scrub the playhead to the exact frame you want to adjust.</li>
+          <li>Press <code>S</code> to split the active clip at the playhead, drag clip edges to trim, or press <code>⌘Z</code> anytime to undo.</li>
+          <li>Press <code>⇧⌘T</code> (or click <strong>Add Text</strong>) to place a headline or callout layer, then style typography, safe margins, and entrance animations in the Inspector.</li>
+          <li>Add keyframe camera transitions or zoom pushes so viewers follow small UI interactions without losing overall context.</li>
+          <li>Open the narration controls to record voiceover directly inside Polishr and transcribe timed captions on-device using Apple Speech Recognition.</li>
+        </ol>
+
+        <div class="callouts">
+          <div class="callout callout-result">
+            <span class="callout-label">Expected result</span>
+            A tightly paced demo with clean cuts, readable typography, synchronized captions, and smooth camera motion.
+          </div>
+          <div class="callout callout-tip">
+            <span class="callout-label">Practical tip</span>
+            Keep App Store Preview videos between 15 and 30 seconds and avoid stacking text over the bottom safe zone where playback controls appear.
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <!-- GUIDE 4 -->
+    <details class="guide" id="guide-4" data-contexts="mac" open>
+      <summary>
+        <div class="summary-left">
+          <span class="guide-kicker">Guide 04 · Highlights &amp; Privacy Redaction</span>
+          <span class="guide-title">How to create Highlights and automatically mask sensitive data</span>
+          <span class="guide-sub">Turn long screen recordings into short social clips while blurring emails, tokens, and phone numbers.</span>
+        </div>
+        <span class="chevron" aria-hidden="true">▾</span>
+      </summary>
+      <div class="guide-body">
+        <div class="meta-grid">
+          <div class="meta-box">
+            <h3>Initial checklist</h3>
+            <ul class="checklist">
+              <li>Import or finish a screen recording (guided markers make selection even faster).</li>
+              <li>Check whether any email addresses, API keys, or phone numbers appear on screen.</li>
+            </ul>
+          </div>
+          <div class="meta-box">
+            <h3>What you need</h3>
+            <ul>
+              <li>A recorded video clip inside your Polishr project.</li>
+            </ul>
+          </div>
+        </div>
+
+        <p class="steps-heading">Steps</p>
+        <ol class="steps">
+          <li>Click <strong>Highlights</strong> in the left navigation rail to open Highlights Studio.</li>
+          <li>Select your recording and let Polishr surface candidate moments from guided markers, interaction activity, and transcript cues.</li>
+          <li>Run the on-device privacy scan to detect email addresses, credentials/tokens, or account numbers on screen, and apply blur/redaction masks over any sensitive regions.</li>
+          <li>Choose your target aspect ratio and social typography preset (or apply a style from <strong>Asset Library → Use in Highlights</strong>).</li>
+          <li>Preview the highlight clip and export or send it back to your main timeline.</li>
+        </ol>
+
+        <div class="callouts">
+          <div class="callout callout-result">
+            <span class="callout-label">Expected result</span>
+            Share-ready short highlight clips with automatic captions and sensitive UI details permanently obscured in the rendered video.
+          </div>
+          <div class="callout callout-tip">
+            <span class="callout-label">Practical tip</span>
+            Always scrub through frames with scrolling lists or notifications after automatic privacy masking to confirm no sensitive text briefly appears outside the masked box.
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <!-- GUIDE 5 -->
+    <details class="guide" id="guide-5" data-contexts="mac browser" open>
+      <summary>
+        <div class="summary-left">
+          <span class="guide-kicker">Guide 05 · AI Copilot, Storyboards &amp; MCP <span class="pill pill-browser">In Browser</span> <span class="pill pill-mac">On Mac</span></span>
+          <span class="guide-title">How to use Studio Copilot, Storyboard proposals &amp; local automation</span>
+          <span class="guide-sub">Keep AI 100% on-device with Apple Foundation Models or local MLX models, or opt in to an external endpoint.</span>
+        </div>
+        <span class="chevron" aria-hidden="true">▾</span>
+      </summary>
+      <div class="guide-body">
+        <div class="meta-grid">
+          <div class="meta-box">
+            <h3>Initial checklist</h3>
+            <ul class="checklist">
+              <li>Decide between local on-device AI (default, private) or an external API provider.</li>
+              <li>Ensure free disk space and RAM if downloading a local MLX model.</li>
+            </ul>
+          </div>
+          <div class="meta-box">
+            <h3>What you need</h3>
+            <ul>
+              <li>macOS 15+ (Apple Silicon recommended for local MLX models).</li>
+              <li>Optional: an API key if connecting an external OpenAI-compatible provider.</li>
+            </ul>
+          </div>
+        </div>
+
+        <p class="steps-heading">Steps</p>
+        <ol class="steps">
+          <li>Open <strong>Settings (<code>⌘,</code>) → AI &amp; Models</strong> and pick <strong>Apple On-Device</strong> or download a local MLX model so prompts stay entirely on your Mac.</li>
+          <li>Optional (external provider): <span class="pill pill-browser">In Browser</span> create an API key in your chosen AI provider's dashboard. <span class="pill pill-mac">On Mac</span> enter the endpoint and key in <strong>Settings → AI &amp; Models</strong>, then review and approve Polishr's explicit opt-in consent prompt before sending any data.</li>
+          <li>Click <strong>Studio Copilot</strong> in the left rail (or toggle the left sidebar button) to ask Copilot to adjust poses, rewrite headlines, or review an attached screenshot frame.</li>
+          <li>For multi-scene launches, build scenes in <strong>Launch Studio → Storyboard</strong>, then click <strong>Review Storyboard Proposals…</strong> inside Studio Copilot to compare before/after renders and apply only the edits you approve.</li>
+          <li>Optional (developer automation): enable the local MCP server in <strong>Settings → Advanced</strong>, then expand <strong>Local automation</strong> at the bottom of the Studio Copilot sidebar to copy the loopback URL and bearer token for your local coding agent.</li>
+        </ol>
+
+        <div class="callouts">
+          <div class="callout callout-result">
+            <span class="callout-label">Expected result</span>
+            Every AI action appears in the Studio Copilot transcript with per-action undo, and local models operate offline once downloaded.
+          </div>
+          <div class="callout callout-tip">
+            <span class="callout-label">Practical tip</span>
+            Attach project notes via <strong>Manage Project Sources</strong> inside Studio Copilot — project sources stay restricted to local providers so internal briefs never leave your Mac.
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <!-- GUIDE 6 -->
+    <details class="guide" id="guide-6" data-contexts="mac browser" open>
+      <summary>
+        <div class="summary-left">
+          <span class="guide-kicker">Guide 06 · Screenshots, Brand Kits &amp; Landing Pages <span class="pill pill-mac">On Mac</span> <span class="pill pill-browser">In Browser</span></span>
+          <span class="guide-title">How to generate App Store screenshots, Brand Campaigns &amp; Landing Pages</span>
+          <span class="guide-sub">Produce exact-pixel 24-bit sRGB screenshot sets, multi-locale brand variants, and static release pages.</span>
+        </div>
+        <span class="chevron" aria-hidden="true">▾</span>
+      </summary>
+      <div class="guide-body">
+        <div class="meta-grid">
+          <div class="meta-box">
+            <h3>Initial checklist</h3>
+            <ul class="checklist">
+              <li>Have clean app screenshots ready for each target display family.</li>
+              <li>Prepare your headline copy and brand colors (or extract a palette from your app icon).</li>
+            </ul>
+          </div>
+          <div class="meta-box">
+            <h3>What you need</h3>
+            <ul>
+              <li>Your app icon / screenshots imported into Polishr.</li>
+              <li>Optional: translated copy strings for additional App Store locales.</li>
+            </ul>
+          </div>
+        </div>
+
+        <p class="steps-heading">Steps</p>
+        <ol class="steps">
+          <li>Click <strong>Publish</strong> in the toolbar (or press <code>⇧⌘P</code>) to open the Publish &amp; ASO suite, and switch into <strong>Launch Studio</strong>.</li>
+          <li>Use the <strong>Screenshot Sets</strong> tab to assemble exact-pixel App Store slides (iPhone 6.9″, iPad Pro 13″, Mac Retina <code>2880×1800</code>, Watch) exported as opaque 24-bit sRGB PNGs with zero alpha channel.</li>
+          <li>Use the <strong>Device Mockups</strong> tab for standalone batch device renders and animated mockup exports.</li>
+          <li>Open <strong>Brand Studio</strong> in the left rail to capture a reusable <strong>Brand Kit</strong> (background, typography, poses), extract high-contrast palettes from your logo, and generate multi-device / multi-locale campaign variants in one pass.</li>
+          <li>Open <strong>Launch Studio → Landing Pages</strong> to generate static marketing, support, and privacy pages, export them locally, then <span class="pill pill-browser">In Browser</span> open the exported <code>index.html</code> to verify layout and links before publishing to your host.</li>
+        </ol>
+
+        <div class="callouts">
+          <div class="callout callout-result">
+            <span class="callout-label">Expected result</span>
+            A complete, pixel-exact screenshot set and cohesive localized campaign assets ready for App Store Connect and your website.
+          </div>
+          <div class="callout callout-tip">
+            <span class="callout-label">Practical tip</span>
+            Run <strong>Project Tools → Output Preflight</strong> on your exported screenshots before uploading — it automatically verifies pixel dimensions, opaque sRGB channels (no alpha), and edge margins.
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <!-- GUIDE 7 -->
+    <details class="guide" id="guide-7" data-contexts="mac browser" open>
+      <summary>
+        <div class="summary-left">
+          <span class="guide-kicker">Guide 07 · App Store Connect &amp; Release ZIP <span class="pill pill-browser">In Browser</span> <span class="pill pill-mac">On Mac</span></span>
+          <span class="guide-title">How to connect App Store Connect &amp; export a Release Package</span>
+          <span class="guide-sub">Authenticate with your App Store Connect Team API key or bundle everything into a clean ZIP archive.</span>
+        </div>
+        <span class="chevron" aria-hidden="true">▾</span>
+      </summary>
+      <div class="guide-body">
+        <div class="meta-grid">
+          <div class="meta-box">
+            <h3>Initial checklist</h3>
+            <ul class="checklist">
+              <li>Active Apple Developer Program membership with App Manager or Admin access.</li>
+              <li>Screenshots and App Store metadata reviewed inside Polishr Publish &amp; ASO Suite.</li>
+            </ul>
+          </div>
+          <div class="meta-box">
+            <h3>What you need</h3>
+            <ul>
+              <li>App Store Connect Team API Key (<code>.p8</code> file), Key ID, and Issuer ID.</li>
+              <li>An existing app version in <em>Prepare for Submission</em> state in App Store Connect.</li>
+            </ul>
+          </div>
+        </div>
+
+        <p class="steps-heading">Steps</p>
+        <ol class="steps">
+          <li><span class="pill pill-browser">In Browser</span> Sign in to <strong>App Store Connect</strong> (<code>appstoreconnect.apple.com</code>), navigate to <strong>Users and Access → Integrations → App Store Connect API → Team Keys</strong>, generate a key with <strong>App Manager</strong> access, download the <code>.p8</code> file once, and copy both the <strong>Key ID</strong> and <strong>Issuer ID</strong>.</li>
+          <li><span class="pill pill-mac">On Mac</span> Open <strong>Publish (<code>⇧⌘P</code>)</strong> and navigate to the <strong>App Store Connect</strong> media studio.</li>
+          <li>Enter your Issuer ID and Key ID, click to select the downloaded <code>.p8</code> file, and load your target app and editable version.</li>
+          <li>Review the summary banner showing the exact app name, version, and file count to be updated, then start the upload.</li>
+          <li>Prefer offline handoff? Export a complete <strong>Release Package</strong> ZIP containing screenshots, metadata copy, and compliance checklists to upload manually <span class="pill pill-browser">In Browser</span> in App Store Connect.</li>
+        </ol>
+
+        <div class="callouts">
+          <div class="callout callout-result">
+            <span class="callout-label">Expected result</span>
+            Your verified screenshots and media assets are placed directly into the selected App Store Connect version (or packaged neatly in a versioned ZIP archive).
+          </div>
+          <div class="callout callout-tip">
+            <span class="callout-label">Practical tip</span>
+            Store your <code>.p8</code> private key in a secure local folder outside git repositories — Apple only lets you download a <code>.p8</code> file once.
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <!-- GUIDE 8 -->
+    <details class="guide" id="guide-8" data-contexts="mac" open>
+      <summary>
+        <div class="summary-left">
+          <span class="guide-kicker">Guide 08 · Portable Projects &amp; 4K60 Export</span>
+          <span class="guide-title">How to save portable projects &amp; export reliably in 4K60</span>
+          <span class="guide-sub">Bundle media safely for another Mac and render 4K60 HEVC, H.264, or ProRes 4444 with resumable queues.</span>
+        </div>
+        <span class="chevron" aria-hidden="true">▾</span>
+      </summary>
+      <div class="guide-body">
+        <div class="meta-grid">
+          <div class="meta-box">
+            <h3>Initial checklist</h3>
+            <ul class="checklist">
+              <li>Playback looks smooth from start to end on the canvas.</li>
+              <li>Sufficient free disk space for 4K60 or ProRes 4444 output files.</li>
+            </ul>
+          </div>
+          <div class="meta-box">
+            <h3>What you need</h3>
+            <ul>
+              <li>A Polishr project ready for export or archiving.</li>
+              <li>An active 16-day free trial or Polishr Pro access for final exports.</li>
+            </ul>
+          </div>
+        </div>
+
+        <p class="steps-heading">Steps</p>
+        <ol class="steps">
+          <li>To save quickly on the same Mac, choose <strong>File → Save Project… (<code>⌘S</code>)</strong>.</li>
+          <li>To move a project to another Mac or archive it long-term, open <strong>Project Tools</strong> in the left rail and choose <strong>Save Portable Project…</strong> to create a self-contained <code>.polishrpackage</code> bundle including media, logo, and release draft.</li>
+          <li>Click <strong>Export Studio</strong> in the left rail (or press <code>⌘E</code>).</li>
+          <li>Choose your format and resolution (such as 4K60 HEVC/H.264, ProRes 4444 with transparency, or PNG stills), pick a destination folder, and start the export job.</li>
+          <li>Track progress in the resumable export queue and run <strong>Output Preflight</strong> when finished to validate frames, resolution, and alpha channels.</li>
+        </ol>
+
+        <div class="callouts">
+          <div class="callout callout-result">
+            <span class="callout-label">Expected result</span>
+            A clean, verified video or image export saved to your chosen folder, plus a portable <code>.polishrpackage</code> that opens cleanly on another Mac without missing media.
+          </div>
+          <div class="callout callout-tip">
+            <span class="callout-label">Practical tip</span>
+            Always copy the entire <code>.polishrpackage</code> folder/bundle when sharing or backing up — never copy only the inner JSON file.
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <!-- TROUBLESHOOTING -->
+    <details class="guide trouble-section" id="troubleshooting" data-contexts="mac browser iphone" open>
+      <summary>
+        <div class="summary-left">
+          <span class="guide-kicker">Dedicated Troubleshooting</span>
+          <span class="guide-title">Common issues &amp; exact fixes</span>
+          <span class="guide-sub">Quick solutions for permissions, GPU exports, App Store screenshot validation, local AI models, and purchases.</span>
+        </div>
+        <span class="chevron" aria-hidden="true">▾</span>
+      </summary>
+      <div class="guide-body">
+        <div class="trouble-grid">
+          <article class="trouble-item">
+            <h3>Screen Recording shows an empty list or black video on Mac</h3>
+            <p><strong>Fix:</strong> Open <strong>System Settings → Privacy &amp; Security → Screen &amp; System Audio Recording</strong>, toggle <strong>Polishr</strong> on (if already enabled, toggle off and back on), then quit and reopen Polishr. For iOS app demos without Simulator, record <span class="pill pill-iphone">On iPhone</span> via Control Center and import the clip <span class="pill pill-mac">On Mac</span>.</p>
+          </article>
+          <article class="trouble-item">
+            <h3>An export stops partway or reports a GPU / Metal error</h3>
+            <p><strong>Fix:</strong> Open <strong>Export Studio (<code>⌘E</code>)</strong> and resume the queued job once GPU memory is free (close heavy 3D/video apps first). If you need a guaranteed 2D render without GPU shaders, disable <strong>3D Engine</strong> in the Inspector's <strong>Scene</strong> tab and export again.</p>
+          </article>
+          <article class="trouble-item">
+            <h3>App Store Connect rejects screenshots for alpha channel / transparency</h3>
+            <p><strong>Fix:</strong> Export from <strong>Launch Studio → Screenshot Sets</strong> (which outputs opaque 24-bit sRGB PNGs) and confirm the background is not set to Transparent. Run <strong>Project Tools → Output Preflight</strong> with opaque verification enabled before uploading.</p>
+          </article>
+          <article class="trouble-item">
+            <h3>Local AI Copilot model won't load or responds slowly</h3>
+            <p><strong>Fix:</strong> Open <strong>Settings (<code>⌘,</code>) → AI &amp; Models</strong> and check that the model download finished completely. Large local MLX models require substantial free RAM — switch to <strong>Apple On-Device</strong> or a smaller quantized model if memory is tight.</p>
+          </article>
+          <article class="trouble-item">
+            <h3>External Copilot request asks for consent or fails to connect</h3>
+            <p><strong>Fix:</strong> External AI providers require explicit opt-in consent in <strong>Settings → AI &amp; Models</strong>. Verify your endpoint URL and API key, approve the consent sheet, and retry. To keep everything offline, switch back to Apple On-Device or local MLX.</p>
+          </article>
+          <article class="trouble-item">
+            <h3>App Store Connect API upload fails with authentication error</h3>
+            <p><strong>Fix:</strong> Confirm <span class="pill pill-browser">In Browser</span> in App Store Connect that the Team API Key is active (not revoked) and holds <strong>App Manager</strong> or <strong>Admin</strong> permissions, and re-verify the Key ID, Issuer ID, and matching <code>.p8</code> file <span class="pill pill-mac">On Mac</span>.</p>
+          </article>
+          <article class="trouble-item">
+            <h3>Media files are missing when opening a project on another Mac</h3>
+            <p><strong>Fix:</strong> Standard <code>.polishr</code> files reference media at local paths. Open the project on the original Mac, run <strong>Project Tools → Save Portable Project…</strong>, and copy the full <code>.polishrpackage</code> bundle to the second Mac.</p>
+          </article>
+          <article class="trouble-item">
+            <h3>Pro features stay locked after purchasing or switching Macs</h3>
+            <p><strong>Fix:</strong> Open <strong>Settings (<code>⌘,</code>)</strong> or the <strong>Polishr Pro</strong> screen and click <strong>Restore Purchases</strong> while signed in to the App Store with the same Apple Account used for the original purchase.</p>
+          </article>
+        </div>
+      </div>
+    </details>
+  </div>
+
+  <div id="empty-state" class="empty-state">
+    No guides match your search or filter. Clear the search box or switch back to <strong>All</strong>.
+  </div>
+
+  <footer>
+    <span>&copy; 2026 Polishr · Built natively for macOS.</span>
+    <nav aria-label="Footer links">
+      <a href="./index.html">Overview</a>
+      <a href="./support.html">Support</a>
+      <a href="./privacy.html">Privacy Policy</a>
+      <a href="./privacy-choices.html">Privacy Choices</a>
+      <a href="./compliance.html">Compliance</a>
+    </nav>
+  </footer>
+</main>
+
+<script>
+(() => {
+  const guides = Array.from(document.querySelectorAll('details.guide'));
+  const search = document.getElementById('guide-search');
+  const filters = Array.from(document.querySelectorAll('[data-filter]'));
+  const toggleBtn = document.getElementById('toggle-all');
+  const emptyState = document.getElementById('empty-state');
+  let activeFilter = 'all';
+
+  function updateToggleLabel() {
+    const visible = guides.filter(g => !g.hidden);
+    const allClosed = visible.length > 0 && visible.every(g => !g.open);
+    toggleBtn.textContent = allClosed ? 'Expand All' : 'Collapse All';
+  }
+
+  function applyFilters() {
+    const query = (search.value || '').trim().toLowerCase();
+    let shown = 0;
+    for (const guide of guides) {
+      const contexts = (guide.dataset.contexts || '').split(/\s+/);
+      const contextMatch = activeFilter === 'all' || contexts.includes(activeFilter);
+      const textMatch = !query || guide.textContent.toLowerCase().includes(query);
+      const visible = contextMatch && textMatch;
+      guide.hidden = !visible;
+      if (visible) {
+        shown++;
+        if (query) guide.open = true;
+      }
+    }
+    emptyState.style.display = shown === 0 ? 'block' : 'none';
+    updateToggleLabel();
+  }
+
+  search.addEventListener('input', applyFilters);
+
+  for (const btn of filters) {
+    btn.addEventListener('click', () => {
+      activeFilter = btn.dataset.filter;
+      for (const b of filters) b.setAttribute('aria-pressed', String(b === btn));
+      applyFilters();
+    });
+  }
+
+  toggleBtn.addEventListener('click', () => {
+    const visible = guides.filter(g => !g.hidden);
+    const shouldOpen = visible.every(g => !g.open);
+    for (const g of visible) g.open = shouldOpen;
+    updateToggleLabel();
+  });
+
+  for (const g of guides) {
+    g.addEventListener('toggle', updateToggleLabel);
+  }
+
+  for (const link of document.querySelectorAll('.toc-list a')) {
+    link.addEventListener('click', () => {
+      const target = document.querySelector(link.getAttribute('href'));
+      if (target && target.tagName === 'DETAILS') {
+        target.hidden = false;
+        target.open = true;
+      }
+    });
+  }
+
+  updateToggleLabel();
+})();
+</script>
+</body>
+</html>
