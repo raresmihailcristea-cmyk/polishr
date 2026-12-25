@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1200" height="380" viewBox="0 0 1200 380"
+     role="img" aria-labelledby="pub-hero-title pub-hero-desc">
+  <title id="pub-hero-title">Polishr — 3D Device Mockups, 4K60 Product Demos &amp; Store Publishing Studio</title>
+  <desc id="pub-hero-desc">Product overview hero for Polishr showing 3D hardware frames, 83 calibrated device bezels, 5 PBR lighting rigs, interactive Copilot pipelines, and opaque 24-bit sRGB export across desktop workstations.</desc>
+
+  <defs>
+    <linearGradient id="pub-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0E0F14"/>
+      <stop offset="60%" stop-color="#141724"/>
+      <stop offset="100%" stop-color="#1D1F38"/>
+    </linearGradient>
+    <linearGradient id="pub-screen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#171B2E"/>
+      <stop offset="100%" stop-color="#10131F"/>
+    </linearGradient>
+    <pattern id="pub-dots" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="14" cy="14" r="1.4" fill="#FFFFFF" fill-opacity="0.08"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="380" rx="24" fill="url(#pub-bg)"/>
+  <rect width="1200" height="380" rx="24" fill="url(#pub-dots)"/>
+  <rect x="1" y="1" width="1198" height="378" rx="23" fill="none" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="2"/>
+
+  <!-- Left Title & Promise -->
+  <g transform="translate(56 46)">
+    <rect x="0" y="0" width="318" height="36" rx="18" fill="#5B4CE0" fill-opacity="0.22" stroke="#A599FF" stroke-opacity="0.45" stroke-width="1.5"/>
+    <text x="18" y="24" fill="#C6BFFF" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="18" font-weight="600" letter-spacing="0.6">3D MOCKUPS · 4K60 · PRE-FLIGHT</text>
+
+    <text x="0" y="106" fill="#F6F7FA" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="58" font-weight="800" letter-spacing="-1.4">Polishr Studio</text>
+
+    <text x="0" y="150" fill="#B2BDCE" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="22" font-weight="500">Turn screen recordings and app captures into</text>
+    <text x="0" y="182" fill="#B2BDCE" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="22" font-weight="500">studio-lit 3D showcases and verified store visuals.</text>
+
+    <g transform="translate(0 214)">
+      <rect x="0" y="0" width="170" height="42" rx="10" fill="#1D202A" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="1.5"/>
+      <text x="16" y="27" fill="#F6F7FA" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" font-weight="600">83 Bezels</text>
+
+      <rect x="184" y="0" width="182" height="42" rx="10" fill="#1D202A" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="1.5"/>
+      <text x="200" y="27" fill="#F6F7FA" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" font-weight="600">5 PBR Rigs</text>
+
+      <rect x="380" y="0" width="204" height="42" rx="10" fill="#1D202A" stroke="#34D399" stroke-opacity="0.45" stroke-width="1.5"/>
+      <text x="396" y="27" fill="#34D399" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" font-weight="600">3-Day Trial</text>
+    </g>
+
+    <text x="0" y="292" fill="#8E9AB0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18">Desktop Editions (macOS &amp; Windows) · Local-First Privacy</text>
+  </g>
+
+  <!-- Right Studio Showcase Specimen -->
+  <g transform="translate(698 40)">
+    <rect x="0" y="0" width="446" height="300" rx="18" fill="#15171E" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1.5"/>
+    <text x="22" y="34" fill="#B2BDCE" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18">Calibrated 3D Showcase</text>
+    <line x1="0" y1="50" x2="446" y2="50" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1.5"/>
+
+    <!-- Desktop + Mobile Hardware Duo -->
+    <g transform="translate(28 72)">
+      <rect x="0" y="4" width="256" height="162" rx="14" fill="#0B0D12" stroke="#A599FF" stroke-opacity="0.65" stroke-width="2"/>
+      <rect x="10" y="14" width="236" height="142" rx="8" fill="url(#pub-screen)"/>
+      <rect x="24" y="30" width="96" height="16" rx="8" fill="#5B4CE0"/>
+      <rect x="24" y="58" width="208" height="32" rx="7" fill="#FFFFFF" fill-opacity="0.06"/>
+      <rect x="24" y="106" width="38" height="36" rx="5" fill="#5B4CE0" fill-opacity="0.75"/>
+      <rect x="74" y="92" width="38" height="50" rx="5" fill="#5B4CE0" fill-opacity="0.9"/>
+      <rect x="124" y="100" width="38" height="42" rx="5" fill="#A599FF"/>
+      <rect x="174" y="80" width="38" height="62" rx="5" fill="#34D399"/>
+
+      <rect x="282" y="16" width="104" height="162" rx="18" fill="#0B0D12" stroke="#34D399" stroke-opacity="0.6" stroke-width="2"/>
+      <rect x="290" y="24" width="88" height="146" rx="12" fill="url(#pub-screen)"/>
+      <rect x="304" y="46" width="60" height="40" rx="8" fill="#5B4CE0" fill-opacity="0.35"/>
+      <rect x="304" y="98" width="60" height="56" rx="8" fill="#34D399" fill-opacity="0.22"/>
+    </g>
+
+    <rect x="18" y="254" width="410" height="30" rx="8" fill="#1D202A"/>
+    <circle cx="36" cy="269" r="5" fill="#34D399"/>
+    <text x="50" y="275" fill="#F6F7FA" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18">Opaque 24-bit sRGB · 0 Alpha</text>
+  </g>
+</svg>
