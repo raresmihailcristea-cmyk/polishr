@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Polishr — 3D Device Mockups, Product Demos & App Store Studio</title>
-  <meta name="description" content="Native macOS, iPhone, and iPad studio for 3D device mockups, 4K product demos, App Store screenshots, and ASO launch packages.">
+  <title>Polishr — Lumina 3D Studio, 4K60 Product Demos & App Store Publishing</title>
+  <meta name="description" content="All-in-one native studio for Lumina 3D optics, 28 interactive 3D scene sets, 3D hands, 16-track Pro NLE editing, on-device MLX AI Copilot, 6-locale 24-bit sRGB batch export, and App Store publishing.">
   <link rel="canonical" href="https://raresmihailcristea-cmyk.github.io/polishr/">
   <style>
     :root {
@@ -16,7 +16,7 @@
       --emerald: #10B981;
       --text: #F8FAFC;
       --muted: #94A3B8;
-      --border: rgba(255, 255, 255, 0.08);
+      --border: rgba(255, 255, 255, 0.09);
     }
     @media (prefers-color-scheme: light) {
       :root {
@@ -27,7 +27,7 @@
         --secondary: #1D4ED8;
         --text: #0F172A;
         --muted: #475569;
-        --border: rgba(15, 23, 42, 0.08);
+        --border: rgba(15, 23, 42, 0.09);
       }
     }
     * { box-sizing: border-box; }
@@ -38,7 +38,7 @@
       color: var(--text);
       line-height: 1.6;
     }
-    main { max-width: 56rem; margin: 0 auto; padding: 3.5rem 1.5rem 4rem; }
+    main { max-width: 66rem; margin: 0 auto; padding: 3.25rem 1.5rem 4rem; }
     .badge {
       display: inline-flex; align-items: center; gap: 0.5rem;
       font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
@@ -47,10 +47,46 @@
       border: 1px solid rgba(108, 92, 231, 0.28);
     }
     h1 {
-      font-size: clamp(2.1rem, 5vw, 3.2rem); line-height: 1.08;
+      font-size: clamp(2.1rem, 5vw, 3.4rem); line-height: 1.06;
       letter-spacing: -0.03em; margin: 1.25rem 0 1rem;
     }
-    .lead { font-size: 1.125rem; color: var(--muted); max-width: 62ch; margin: 0 0 2rem; }
+    .lead { font-size: 1.125rem; color: var(--muted); max-width: 64ch; margin: 0 0 2rem; }
+    .video-stage {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 18px; overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.32);
+      margin-bottom: 2.5rem;
+    }
+    .video-stage video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #0A0C16; }
+    .mode-header {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 1rem; margin: 3rem 0 1rem;
+    }
+    .mode-header h2 { margin: 0; font-size: 1.5rem; letter-spacing: -0.02em; }
+    .segmented {
+      display: inline-flex; padding: 4px; border-radius: 999px;
+      background: var(--surface-elevated); border: 1px solid var(--border);
+    }
+    .segmented button {
+      border: 0; background: transparent; color: var(--muted);
+      font-size: 0.85rem; font-weight: 600; padding: 0.45rem 1.05rem;
+      border-radius: 999px; cursor: pointer; transition: background 160ms ease-out, color 160ms ease-out;
+    }
+    .segmented button.active {
+      background: var(--primary); color: #FFFFFF;
+    }
+    .reel-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.25rem; margin: 2.5rem 0;
+    }
+    .reel-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; overflow: hidden; display: flex; flex-direction: column;
+    }
+    .reel-card video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #0A0C16; }
+    .reel-body { padding: 1.15rem 1.25rem 1.3rem; }
+    .reel-body h3 { margin: 0 0 0.4rem; font-size: 1.02rem; letter-spacing: -0.01em; }
+    .reel-body p { margin: 0; font-size: 0.9rem; color: var(--muted); }
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; margin: 2.25rem 0; }
     .card {
       background: var(--surface); border: 1px solid var(--border);
@@ -59,7 +95,7 @@
     .card h2 { font-size: 1rem; margin: 0 0 0.45rem; letter-spacing: -0.01em; }
     .card p { font-size: 0.92rem; color: var(--muted); margin: 0; }
     nav {
-      display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2.5rem; padding-top: 1.5rem;
+      display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2.75rem; padding-top: 1.5rem;
       border-top: 1px solid var(--border); font-size: 0.92rem;
     }
     a { color: var(--primary); text-decoration: none; font-weight: 500; }
@@ -69,26 +105,71 @@
 </head>
 <body>
 <main>
-  <span class="badge">macOS 15+ · iPhone · iPad</span>
+  <span class="badge">macOS 15+ · Lumina 3D Studio · App Store Ready</span>
   <h1>Ship Studio-Grade 3D Demos &amp; App Store Assets</h1>
-  <p class="lead">Polishr unifies 3D hardware mockups, PBR studio lighting, multi-track demo editing, exact-pixel App Store screenshots, and ASO release checklists in one native Apple studio.</p>
+  <p class="lead">Polishr unifies Lumina 3D Optics (28 interactive scene sets, bounce light, gobos, 3D hands), a 16-track Pro NLE with Bezier curve editing, on-device MLX AI Copilot, 6-locale 24-bit sRGB batch export, and App Store publishing in one studio.</p>
+
+  <!-- 1. Hero Showcase Reel -->
+  <section class="video-stage" aria-label="Polishr Lumina 3D Studio Hero Showcase">
+    <video src="./assets/videos/hero-lumina-3d.mp4" autoplay muted loop playsinline controls preload="metadata"></video>
+  </section>
+
+  <!-- 2. Interactive Simple vs. Cinematic Mode Switcher -->
+  <div class="mode-header">
+    <div>
+      <h2>Simple Auto-Zoom or Full Cinematic 3D</h2>
+      <p style="margin: 0.25rem 0 0; color: var(--muted); font-size: 0.95rem;">Switch instantly between clean 2D cursor-tracking demos and macro 3D camera choreography with specular glare and lens blur.</p>
+    </div>
+    <div class="segmented" role="tablist" aria-label="Demo visual mode">
+      <button id="btn-simple" type="button" role="tab" aria-selected="true" class="active">Simple Mode</button>
+      <button id="btn-cinematic" type="button" role="tab" aria-selected="false">Cinematic 3D</button>
+    </div>
+  </div>
+  <section class="video-stage" aria-label="Simple vs Cinematic comparison">
+    <video id="mode-video" src="./assets/videos/simple-mode.mp4" autoplay muted loop playsinline controls preload="metadata"></video>
+  </section>
+
+  <!-- 3. Three Unique Polishr Differentiator Reels -->
+  <section class="reel-grid" aria-label="Polishr workflow reels">
+    <article class="reel-card">
+      <video src="./assets/videos/ai-copilot-genui.mp4" autoplay muted loop playsinline preload="metadata"></video>
+      <div class="reel-body">
+        <h3>On-Device MLX Copilot &amp; 20-Tool MCP</h3>
+        <p>Run private local AI models (Qwen3.5-4B MLX / Apple Foundation Models) with interactive GenUI cards—plus 1-click MCP stdio setup for Claude, Cursor, VS Code, and Codex.</p>
+      </div>
+    </article>
+    <article class="reel-card">
+      <video src="./assets/videos/batch-automations.mp4" autoplay muted loop playsinline preload="metadata"></video>
+      <div class="reel-body">
+        <h3>6-Locale Batch Factory &amp; Watch-Folder</h3>
+        <p>Drop raw captures into a local Watch-Folder or run portable .polishrrecipe.json macros to export verified 24-bit sRGB (zero-alpha) store sets across 6 locales in one click.</p>
+      </div>
+    </article>
+    <article class="reel-card">
+      <video src="./assets/videos/publishkit-nle.mp4" autoplay muted loop playsinline preload="metadata"></video>
+      <div class="reel-body">
+        <h3>16-Track Pro NLE &amp; PublishKit ASO</h3>
+        <p>Blade, Slip, Ripple Delete, Freeze Frame, Linked 3D Rigs, Cubic-Bezier Curves, Whisper Captions, HEVC Alpha, and App Store Connect Pre-Flight 100/100.</p>
+      </div>
+    </article>
+  </section>
 
   <section class="grid" aria-label="Core capabilities">
     <div class="card">
-      <h2>3D Device &amp; Lighting Studio</h2>
-      <p>83 parametric device bezels, 5 calibrated PBR/IBL lighting rigs, 20 studio backgrounds, and 53 motion &amp; layout presets.</p>
+      <h2>Lumina 3D &amp; 28 Scene Sets</h2>
+      <p>Up to 6 studio lights (4 soft-shadow casting), 6 procedural gobos, real-time bounce &amp; screen-emit glow, articulated 3D hands, 83 device bezels, and editable 3D desk props.</p>
     </div>
     <div class="card">
-      <h2>Capture &amp; 4K60 Timeline</h2>
-      <p>Native ScreenCaptureKit recording on macOS, physics-driven spring animations, timed captions, and resumable export queues.</p>
+      <h2>6-Mode Capture &amp; 4K60 Timeline</h2>
+      <p>Full Screen, Window, Area, iOS Simulator (with clean 9:41 Status Bar), Live USB Device Control, Dual Mac+iPhone recording, and 33%+ faster static-frame 3D exports.</p>
     </div>
     <div class="card">
       <h2>App Store &amp; ASO Suite</h2>
-      <p>Exact 24-bit sRGB screenshot sets for iPhone, iPad, Mac, and Watch, keyword scoring, pricing calculator, and ZIP release packages.</p>
+      <p>Exact 24-bit sRGB screenshot sets, App Store Header (21:9) &amp; Search (3:2) presets, keyword scoring, pricing calculator, and direct App Store Connect upload.</p>
     </div>
     <div class="card">
-      <h2>On-Device AI Copilot</h2>
-      <p>Private on-device assistance powered by Apple Foundation Models or optional local MLX models—plus optional external providers with explicit consent.</p>
+      <h2>Private by Design</h2>
+      <p>100% local rendering, privacy-safe keystroke HUD (shortcuts only), PII blur scanner, and explicit consent before any optional external AI provider is contacted.</p>
     </div>
   </section>
 
@@ -100,7 +181,23 @@
     <a href="./compliance.html">Compliance &amp; Accessibility</a>
     <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of Use (Apple EULA)</a>
   </nav>
-  <footer>&copy; 2026 Polishr. Available for macOS, iPhone, and iPad via the App Store.</footer>
+  <footer>&copy; 2026 Polishr. Native Studio for 3D Demos, 4K60 Video &amp; App Store Publishing.</footer>
 </main>
+<script>
+  const btnSimple = document.getElementById("btn-simple");
+  const btnCinematic = document.getElementById("btn-cinematic");
+  const modeVideo = document.getElementById("mode-video");
+  function switchMode(mode) {
+    const isSimple = mode === "simple";
+    btnSimple.classList.toggle("active", isSimple);
+    btnSimple.setAttribute("aria-selected", String(isSimple));
+    btnCinematic.classList.toggle("active", !isSimple);
+    btnCinematic.setAttribute("aria-selected", String(!isSimple));
+    modeVideo.src = isSimple ? "./assets/videos/simple-mode.mp4" : "./assets/videos/cinematic-mode.mp4";
+    modeVideo.play().catch(() => {});
+  }
+  btnSimple.addEventListener("click", () => switchMode("simple"));
+  btnCinematic.addEventListener("click", () => switchMode("cinematic"));
+</script>
 </body>
 </html>
